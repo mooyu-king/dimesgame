@@ -188,6 +188,43 @@ aside{gap:13px}.stats-card{gap:0;padding-block:9px 13px}#totals>div{min-height:3
 #hands button{font-size:16px}
 .lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson p{font-size:16px}
 }
+#cutMeter{position:absolute;pointer-events:none;bottom:5%;left:10%;width:80%;height:12px;background:#071b2ef2;border:2px solid #0b243a;border-radius:10px;box-shadow:0 0 0 1px #ffffff96}
+#cutMeter span,#cutMeter i{position:absolute;display:block;height:100%}
+#cutMeter span{background:#ffcf53;border-radius:5px;box-shadow:0 0 8px #f7db68a6}
+#cutMeter i{background:#fff;height:22px;top:-7px;margin-left:-3px;width:6px;border-radius:3px;border:1px solid #162536}
+#cutMeter:not([hidden]){animation:none}
+#pausePlay{position:absolute;top:7px;right:7px;background:#081327df;z-index:1;border-color:#fff5;color:white}
+#pausePlay:hover{background:#24415a}
+#sheet .stack .link{margin:0;min-height:46px;line-height:1.25;padding:6px 10px}
+#sheet .levels{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+#hands button:disabled{opacity:1;background:#1c3047;color:#bed0e4}
+#hands button{touch-action:manipulation;user-select:none}
+#progress{pointer-events:none}
+@media(max-width:660px){
+ .controls{grid-template-rows:minmax(50px,auto) 52px}
+ .call>span{font-size:13px;line-height:1.4}
+ .call>div{gap:6px}
+ .call h2{font-size:18px}
+ .call small{white-space:nowrap}
+}
+@media(max-width:365px){.call h2{font-size:16px}.call>span{font-size:12.5px}.call small{font-size:10px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:526px){
+ .controls{display:flex;padding:6px 8px}
+ .call>span{font-size:12px}.call h2{font-size:15px}
+ #hands{grid-template-columns:1fr 1fr;grid-template-rows:minmax(46px,auto)}
+ #hands button:only-child{grid-column:1/-1}
+ #aux{grid-auto-flow:row}
+ #aux button{line-height:1.1}
+ #aux button .i{width:16px}
+ #aux:not(:empty){gap:0}
+ #aux button+button{border-top:1px solid var(--line)}
+}
+@media(max-height:360px) and (orientation:landscape) and (min-width:526px){
+ #aux{grid-auto-flow:column}
+ #aux button{font-size:12px;gap:3px}
+ #aux button+button{border-top:none}
+ #aux button .i{display:none}
+}
 .paper-head{display:grid;grid-template-columns:1fr 22%;gap:10px;align-items:center;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid var(--line)}
 .paper-head img{width:100%;height:auto;image-rendering:pixelated}
 .paper-head h1{margin:8px 0 0}

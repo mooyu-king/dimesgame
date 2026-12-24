@@ -23,7 +23,7 @@ Choose **Save pass** and tap **Cut now** as the runner reaches the gold ring. In
 ## Choose your challenge
 
 - [Warm-up](https://dimesgame.online/#warm) gives you extra time to read the defense.
-- [Daily](https://dimesgame.online/#daily) rotates through 24 plays at midnight Eastern time. Your first throw counts, and a successful rescue gets its own mark.
+- [Daily](https://dimesgame.online/#daily) draws from 72 plays at midnight Eastern time. Each 30-day stretch has 30 different plays. Your first throw counts, and a successful rescue gets its own mark.
 - [Practice](https://dimesgame.online/#practice) offers unlimited throws across Rookie, Pro and All-Pro. Turn on slow practice to work on your timing.
 - [My stats](https://dimesgame.online/#stats) shows your touchdowns, saves and recent daily results in this browser.
 

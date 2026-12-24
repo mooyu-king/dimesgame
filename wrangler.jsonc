@@ -1,5 +1,5 @@
 {
- "name":"dimesgame-online",
+ "name":"dimesgame",
  "compatibility_date":"2025-04-01",
  "assets":{"directory":".","html_handling":"force-trailing-slash","not_found_handling":"404-page"}
 }

@@ -2,24 +2,48 @@
 export const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n))
 const smooth=n=>clamp(n)**2*(3-2*clamp(n))
 const names=['Corner Light','Traffic','Last Inch','Blue Moon','Twin Peaks','Switchback','Rush Hour','Night Shift','Double Cross','Deep Water','Quick Step','Fade Away','No Huddle','Harbor Run','High Tide','Split Second','Snap Back','Blind Side','Last Ferry','North Star','Goal Rush','Late Train','First Light','Red Shift']
-export const scenes=names.map((name,id)=>({
+const legacy=names.map((name,id)=>({
  id,name,level:id%3, flip:[1,-1,1,-1,-1,1,1,-1][id%8],
  turn:[.83,.50,.69,.56,.44,.73,.63,.51][id%8]-(id%5)*.017,
  delay:[0,.14,.05,.02,.19,.09][id%6],
  spread:id%3===2?151:id%3===1?107:123,
  pace:[.76,1,1][id%3]
 }))
+// 保留旧场景编号和动作参数，让历史首传与 h1 接力仍可还原。
+const reads=[
+ ['Beacon',.77,.02,1,118],['Anchor',.64,.08,-1,131],['Gull',.56,.10,1,109],
+ ['Fog',.61,.14,-1,119],['Bridge',.52,.04,-1,141],['Wave',.74,.18,1,127],
+ ['Pier',.68,.07,1,135],['Jetty',.59,.15,-1,113],['Delta',.79,.11,-1,124],
+ ['Ferry',.55,.06,1,136],['Storm',.70,.12,-1,106],['Tide',.65,.01,1,143]
+]
+const routes=['Drift','Curl','Cross','Slide','Sail','Hook']
+const schedule=Array.from({length:72},(_,i)=>{
+ const row=Math.floor(i/6),route=i%6,level=i%3
+ const [title,breakAt,delay,side,width]=/** @type {[string,number,number,number,number]} */(reads[row])
+ return {name:title+' '+routes[route],id:legacy.length+i,level,route,
+   flip:side*(route<3?1:-1),turn:breakAt+[.065,-.022,-.086,.031,.016,-.044][route],
+   delay:delay+route*.006,spread:width+[0,4,10,-3,-6,7][route],
+   depth:108+(row*5+route*3)%9,tilt:((row+route)%2?1:-1)*3,
+   pace:[.76,.93,1][level],returnAt:.74+(row%4)*.038,
+   bias:((row*7+route*3)%11)-5}
+})
+export const scenes=[...legacy,...schedule]
 export const label=['Rookie','Pro','All-Pro']
-export const aim=(s,side)=>({x:256+side*s.spread,y:side*s.flip>0?104:112})
+export const aim=(s,side)=>({x:256+side*s.spread,y:s.depth?s.depth+s.tilt*side:side*s.flip>0?104:112})
 export function before(s,step){
  const t=clamp(step/150),drive=smooth((t-s.delay)/.21)
  const lunge=smooth((t-s.turn)/.19)
- const double=s.level===2?smooth((t-.84)/.13):0
- const lean=(drive-2*lunge)*s.flip
- const wr={x:256+Math.sin(t*4.1)*14*s.flip,y:194-t*29}
+ const modern=s.route!==undefined
+ const double=s.level===2?smooth((t-(s.returnAt??.84))/.13):0
+ const fake=modern&&s.route>=3?smooth(t/.13)*(1-smooth((t-.13)/.16))*.58:0
+ const lean=(drive-2*lunge-fake)*s.flip
+ const dx=modern?[Math.sin(t*4)*23,Math.sin(t*6)*17,48*t-24,24-44*t,16*Math.sin(t*5),17*Math.sin(t*7)][s.route]:Math.sin(t*4.1)*14
+ const wr={x:256+dx*s.flip,y:194-t*29+(modern&&s.route%3===1?10*smooth((t-.54)/.28):0)}
  const defense=[-1,1].map(side=>{
    const tx=aim(s,side).x
-   const gap=54-s.level*2+side*lean*38-31*double
+   const gap=modern
+     ?clamp([59,49,43][s.level]+side*(lean*36+s.bias)-[0,6,12][s.level]*t-32*double,3,99)
+     :54-s.level*2+side*lean*38-31*double
    return {x:tx-side*gap,y:152-24*(1-clamp(gap/100)),gap}
  })
  return {wr,defense}
@@ -109,4 +133,33 @@ export function nextMidnight(time){
  while(b-a>400){const t=Math.floor((a+b)/2);if(dayOf(t)===day)a=t;else b=t}
  return b
 }
-export const daily=day=>scenes[((Math.floor(Date.parse(day)/864e5)*7+13)%scenes.length+scenes.length)%scenes.length]
+// 相邻两副牌完全不相交；同题最快在相隔一整副牌后出现。
+const decks=[schedule.slice(0,36),schedule.slice(36)]
+function deckFor(block){
+ let seed=(Math.imul(block,2654435761)^0x376d5a91)>>>0
+ const shuffle=items=>{
+   for(let i=items.length-1;i>0;i--){
+     seed=(Math.imul(seed,1664525)+1013904223)>>>0
+     const j=Math.floor((seed/4294967296)*(i+1))
+     ;[items[i],items[j]]=[items[j],items[i]]
+   }
+   return items
+ }
+ const deck=decks[block&1]
+ const pools=label.map((_,l)=>shuffle(deck.filter(s=>s.level===l)))
+ return Array.from({length:12},(_,i)=>shuffle(pools.map(p=>p[i]))).flat()
+}
+export function daily(day){
+ const serial=Math.floor(Date.parse(day)/dayMs),block=Math.floor(serial/36)
+ return deckFor(block)[serial-block*36]
+}
+export function recordedScene(day,record){
+ if(!record)return daily(day)
+ if(Number.isInteger(record.scene)&&scenes[record.scene])return scenes[record.scene]
+ const n=Math.floor(Date.parse(day)/dayMs)*7+13
+ return legacy[(n%24+24)%24]
+}
+export function nextPractice(last,level,recent,rng=Math.random){
+ const pool=scenes.filter(s=>(level===null||s.level===level)&&s.id!==last&&!recent.slice(-30).includes(s.id))
+ return pool[Math.floor(rng()*pool.length)]
+}
