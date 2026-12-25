@@ -19,7 +19,7 @@ export function player(g,x,y,scale,num,side=0,pose='idle',phase=0,flip=1){
  const C=(i)=>typeof i==='string'?i:p[i]
  const box=(x,y,w,h,c)=>{g.fillStyle=C(c);g.fillRect(Math.round(x),Math.round(y),w,h)}
  const boots=(d,z)=>{
-   const k=pose==='run'?Math.round(Math.sin(phase)*d*3):0
+   const k=pose==='run'?Math.round(Math.sin(phase)*d*4):pose==='leap'||pose==='stretch'?d*4:pose==='cheer'?d*2:0
    z+=Math.round(k*.56)
    const high=Math.max(0,k)
    box(z-2,-10-high,5,10,0);box(z-1,-10-high,3,6,6);box(z-1,-9-high,2,4,5)
@@ -27,17 +27,21 @@ export function player(g,x,y,scale,num,side=0,pose='idle',phase=0,flip=1){
    box(z-2+(d<0?-1:0),-3-high,6,3,0);box(z-1,-3-high,3,1,6)
  }
  g.save();g.translate(Math.round(x),Math.round(y));g.scale(scale*flip,scale)
- const reach=pose==='catch'||pose==='cheer',qb=num===7
+ const reach=['leap','stretch','catch','cheer'].includes(pose),qb=num===7
  const rise=pose==='run'?Math.abs(Math.round(1.4*Math.cos(phase))):pose==='idle'?Number(Math.sin(phase)>.3):0
- if(pose==='down'){g.translate(0,-5);g.rotate(-1.20)}
+ if(pose==='stretch')g.rotate(.48)
+ if(pose==='leap')g.rotate(.16)
+ if(pose==='sad')g.rotate(-.10)
+ if(pose==='released')g.transform(1,0,-.10,1,0,0)
  boots(-1,-4);boots(1,3)
  g.translate(0,-rise+(pose==='sad'?2:0))
  box(-7,-19,14,10,0);box(-6,-18,12,7,1);box(-5,-17,9,6,2)
  box(-8,-19,16,3,0);box(-8,-18,16,2,2)
  box(-6,-11,12,2,0);box(-4,-11,5,1,6)
  for(const d of [-1,1]){
-   let h=reach?6:pose==='throw'&&d===1?8:qb?1:pose==='run'?Math.round(Math.sin(phase)*d*4):0
-   const x=d<0?-10:6
+   let h=pose==='stretch'||pose==='leap'?(d===1?11:1):pose==='cheer'?7+Math.round(2*Math.cos(phase*3+d)):reach?6:pose==='throw'&&d===1?8:qb?1:pose==='run'?Math.round(Math.sin(phase)*d*4):0
+   const x=(d<0?-10:6)+(pose==='released'&&d===1?4:0)
+   if(h>4){box(x+d,-20-h,5,h+7,0);box(x+1+d,-19-h,3,h+5,side?'#bd7248':'#935737')}
    box(x,-18,5,5,0);box(x+1,-18,3,4,3);box(x+1,-16,3,1,5)
    box(x+d,-15-h,5,6,0);box(x+1+d,-15-h,3,5,side?'#c37952':'#a2593a')
    box(x+d,-12-h,5,4,0);box(x+1+d,-12-h,3,3,6);box(x+1+d,-12-h,2,2,5)
@@ -45,7 +49,7 @@ export function player(g,x,y,scale,num,side=0,pose='idle',phase=0,flip=1){
  }
  g.save();g.scale(flip,1);shirt(g,num,num>9?-3:-1,-17,1,5);g.restore()
  // 头盔、面罩、反光、双条纹
- const glance=pose==='idle'&&qb?Math.round(Math.sin(phase*.54)*1.3):0
+ const glance=pose==='idle'?Math.round(Math.sin(phase*(qb?.54:.76))*(qb?1.4:1)):0
  g.translate(pose==='run'?1:glance,pose==='sad'?3:0)
  box(-6,-29,12,11,0);box(-8,-27,16,8,0);box(-4,-30,8,1,0)
  box(-7,-26,14,6,1);box(-5,-28,10,8,2);box(-6,-26,11,4,3)
@@ -60,6 +64,7 @@ export function player(g,x,y,scale,num,side=0,pose='idle',phase=0,flip=1){
    box(-6,-21,11,2,1);box(-3,-21,6,1,5);box(-7,-24,2,3,4);box(6,-24,1,4,1)
  }
  if(qb&&pose!=='released'&&pose!=='cheer'&&pose!=='sad')ball(g,9,pose==='throw'?-23:-13,10,-.9)
- if(pose==='catch')ball(g,7,-27,10,.5)
+ if(pose==='catch')ball(g,8,-26,11,.5)
+ if(pose==='hold')ball(g,8,-14,11,-.8)
  g.restore()
 }

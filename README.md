@@ -10,7 +10,7 @@ The Hawks have one pass left. Find the opening, aim for the end zone and give yo
 
 [Play Dimes Game](https://dimesgame.online/) · [Learn the controls](https://dimesgame.online/#guide) · [Try the daily challenge](https://dimesgame.online/#daily)
 
-Choose **Snap ball**, then tap **Left** or **Right** as a defender moves away from a target. On a keyboard, press **Space** to snap and **1** or **2** to throw.
+In Warm-up, choose **Snap ball**, then **Right** or the target marked **OPEN**. In Practice, read the defense yourself. On a keyboard, press **Space** to snap and **1** or **2** to throw.
 
 ## Can you save the pass?
 
@@ -18,12 +18,12 @@ Choose **Snap ball**, then tap **Left** or **Right** as a defender moves away fr
 
 Move from quarterback to receiver when a close pass comes up. A well-timed cut can turn the same throw into a touchdown.
 
-Choose **Save pass** and tap **Cut now** as the runner reaches the gold ring. In regular-speed practice, use **Send pass** to let a friend try the same catch.
+Choose **Save pass** and tap **Cut now** as the runner reaches the gold ring. Missed it? Retry with your last cut marked in red. In regular-speed practice, use **Send pass** to let a friend try the same catch.
 
 ## Choose your challenge
 
 - [Warm-up](https://dimesgame.online/#warm) gives you extra time to read the defense.
-- [Daily](https://dimesgame.online/#daily) draws from 72 plays at midnight Eastern time. Each 30-day stretch has 30 different plays. Your first throw counts, and a successful rescue gets its own mark.
+- [Daily](https://dimesgame.online/#daily) draws from 72 plays at midnight Eastern time. Each 30-day stretch has 30 different plays. Your first throw counts, and a successful rescue gets its own mark. Score directly with a release in the striped window for a medal. Friends can open your dated challenge as practice after reset.
 - [Practice](https://dimesgame.online/#practice) offers unlimited throws across Rookie, Pro and All-Pro. Turn on slow practice to work on your timing.
 - [My stats](https://dimesgame.online/#stats) shows your touchdowns, saves and recent daily results in this browser.
 

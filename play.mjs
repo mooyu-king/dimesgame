@@ -48,6 +48,46 @@ export function before(s,step){
  })
  return {wr,defense}
 }
+
+// 练习引导只在右侧确实能直接得分的时段进行，回放仍用原有帧号。
+export const releaseStep=(s,elapsed,guided=false)=>guided?12+Math.floor(clamp(elapsed/2500)*117):Math.min(149,Math.floor(elapsed*.06))
+const goals=[
+ ['Quick strike','Beat the first break.',18,54],
+ ['Late read','Wait for the turn.',110,148],
+ ['Split second','Throw before both corners close.',47,72],
+ ['Double move','Let the first fake go.',36,79],
+ ['Hang time','Hold through the fake.',74,108],
+ ['Needle pass','Look for the second opening.',53,79]
+]
+export function mission(s){
+ if(s.route===undefined)return null
+ const [name,hint,from,to]=/** @type {[string,string,number,number]} */(goals[s.route])
+ return {name,hint,from,to}
+}
+export function medal(p){
+ const m=mission(p.s)
+ return !!m&&p.step>=m.from&&p.step<=m.to&&judge(p)==='td'
+}
+export const highlight=(p,cut=-1)=>judge(p,cut)==='td'&&(p.room<=35||Math.abs(position(p,1,cut).x-p.target.x)>=5)
+export function timing(range,cut){
+ if(cut<0)return 'missed'
+ if(cut<range[0])return 'early'
+ if(cut>range[1])return 'late'
+ return 'gold'
+}
+export function dailyLinkDay(hash,today){
+ const match=/^daily-(\d{4}-\d\d-\d\d)$/.exec(hash)
+ if(!match||match[1]>today||match[1]<'2026-12-24'||!Number.isFinite(Date.parse(match[1])))return null
+ return dayOffset(match[1],0)===match[1]?match[1]:null
+}
+export function resultCard(day,scene,record){
+ const gold=record.win&&medal(throwPass(scene,record.side,record.frame))
+ const result=record.win?gold?'Gold throw':'First throw TD':record.saved?'Pass saved':'So close'
+ const mark=gold?'🏅':record.win?'🏈':record.saved?'🧤':'⏳'
+ const score=record.win||record.saved?'26–24':'20–24'
+ const text='Dimes Game · '+day+'\n'+mark+' '+scene.name+' · '+score+' · '+result+'\nCan you beat the defense on your first throw?'
+ return {gold,result,score,text}
+}
 export function throwPass(s,side,step){
  const {wr,defense}=before(s,step),target=aim(s,side)
  const guard=defense[side===1?1:0]
@@ -122,6 +162,7 @@ export function easternFallback(time){
 }
 export function dayOf(time=Date.now()){
  try{
+   if(!et||et.resolvedOptions().timeZone!=='America/New_York')return easternFallback(time)
    const parts=Object.fromEntries(et.formatToParts(time).map(p=>[p.type,p.value]))
    return [parts.year,parts.month,parts.day].join('-')
  }catch{return easternFallback(time)}

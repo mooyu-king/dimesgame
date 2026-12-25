@@ -3,7 +3,8 @@ import {icon} from './icons.mjs'
 export const $=q=>document.querySelector(q)
 export const dialog=$('dialog')
 let toastTimer,installEvent
-export const log=(event,props={})=>{try{window['plausible']?.(event,{props})}catch{/* 统计不可阻断体验 */}}
+import {log} from './metrics.mjs'
+export {log}
 export function toast(text){
  const el=$('#notice');(dialog.open?dialog:document.body).appendChild(el)
  $('#notice').textContent=text;$('#notice').classList.add('up');clearTimeout(toastTimer)

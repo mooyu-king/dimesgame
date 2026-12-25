@@ -294,7 +294,7 @@ footer{margin-top:36px;padding:30px 0 20px}
 .arena{display:contents}
 .machine{grid-row:2}
 aside{grid-row:4;margin-top:16px}
-.tool{width:30%;max-width:120px}
+.tools .tool{width:30%;max-width:120px}
 .expanded #play{display:grid;grid-template-columns:100%;align-content:safe center;justify-content:stretch}
 .expanded .arena{width:100%}
 .club{font-size:12px;letter-spacing:0;gap:5px}.club img{width:27px;height:25px}
@@ -336,4 +336,60 @@ aside{margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.ticket+p{margin-top:12px}
+@media(max-width:365px){.ticket{padding:12px}.ticket strong{font-size:29px}.ticket b{font-size:13px}}
+
+/* The same button positions carry through snap, throw and cut. */
+.guided #hands [data-cmd=left]{background:#22354a;color:#e3ecf6;box-shadow:inset 0 0 0 1px #456076}
+.guided #hands [data-cmd=left] kbd{color:#ccdeee}
+.guided #hands [data-cmd=right]{background:#ffda70;box-shadow:inset 0 -3px #e69b42,0 0 18px #ffcf522d}
+#hands .secondary{color:#d3e1f5;background:#22334c;border:1px solid #425673}
+#hands.inZone button{background:#ffde76;box-shadow:inset 0 -3px #dda43e}
+#cutMeter em{position:absolute;top:-6px;height:19px;width:3px;background:#ff807c;box-shadow:0 0 0 1px #1d182b;transform:translateX(-50%)}
+#goldBar{position:absolute;inset:auto 12% 4%;height:10px;border-radius:6px;background:#0b1d31ef;border:1px solid #afdec7;pointer-events:none}
+#goldBar span,#goldBar i{position:absolute;top:0;height:100%}
+#goldBar span{background:repeating-linear-gradient(115deg,#ffce57 0 6px,#ffe289 6px 10px);border-radius:4px}
+#goldBar i{width:6px;height:20px;border-radius:3px;background:white;top:-6px;transform:translateX(-50%);border:1px solid #122133}
+#matchup{color:#aebed6;font-size:14px;font-weight:600;margin:-8px 0 8px}
+#matchup:empty{display:none}
+.hit #score{color:var(--gold)}
+.ticket{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;border:1px solid #35716c;border-radius:14px;background:linear-gradient(120deg,#154144,#0b2938);padding:16px;color:var(--mint)}
+.ticket>div{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;grid-column:1/-1}
+.ticket strong{color:white;font:italic 900 34px var(--bold)}
+.ticket b{font-size:14px;color:var(--gold)}
+.ticket span{grid-column:1/-1;color:#d2e4e8;font-size:14px;border-top:1px dashed #7fb9b37a;padding-top:8px}
+@media(max-width:1100px){#hands button{padding-inline:11px;min-width:102px}#hands:has(button+button) kbd{display:none}}
+@media(max-width:660px){#hands button{padding-inline:4px;min-width:0}.call>span{line-height:1.3}.call h2{font-size:17px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:526px){
+ #hands button,#aux button{min-height:44px;min-width:0;padding:0 2px;line-height:1.15}
+ #hands{grid-auto-flow:row}#aux{grid-auto-columns:1fr}
+ #hands button .i,#aux button .i{display:none}
+}
+
+@media(orientation:landscape) and (max-height:520px) and (min-width:526px){
+ .home .top{min-height:48px;grid-template-columns:auto 1fr auto;padding:0;gap:8px}
+ .home .brand img{width:36px;height:36px}
+ .home .brand b{font-size:16px}
+ .home .top nav{grid-row:1;grid-column:2;margin:0;gap:6px;justify-content:space-evenly}
+ .home .top nav a,.home .install{min-height:44px;font-size:13px;gap:4px;padding-inline:4px}
+ .home .install{padding-inline:10px}
+ .home .wrap{width:calc(100% - 24px)}
+ .home .modes button{min-width:0;flex:1;font-size:13px}
+ .home .modes{flex:1;max-width:400px}
+ .home .bar{flex-wrap:nowrap;gap:6px}
+ .home .machine{grid-template-columns:minmax(0,1fr) 196px;width:min(100%,calc(196px + (100dvh - 116px) * 1.777));margin-inline:auto}
+ .home .board{min-height:44px}
+ .home #hands{grid-template-columns:1fr 1fr;grid-auto-columns:1fr;grid-auto-flow:row}
+ .home #hands button:only-child{grid-column:1/-1}
+ .home #aux{padding:3px;gap:2px;grid-auto-flow:column;grid-template-columns:none}
+ .home #aux button+button{border:0}
+ .home .controls{padding:6px;gap:6px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:526px) and (max-width:735px){
+ .home .top nav .i,.home .install .i{display:none}
+ .home .modes button{padding-inline:3px}
+ .home .top nav a,.home .install{font-size:12px}
+ .home .brand b{font-size:14px}
+ .home .brand img{width:30px;height:30px}
 }
